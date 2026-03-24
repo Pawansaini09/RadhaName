@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radha Counter</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #fff7fb;
+        }
+
+        .main-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 88px;
+            border-radius: 16px;
+            max-width: 420px;
+            width: 100%;
+
+            text-align: center;
+            overflow: hidden;
+            box-shadow: 5px 10px 30px rgba(50, 50, 93, 0.08);
+        }
+
+        /* Background image blur */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('./radha-krishna-wallpaper-blue.jpg') no-repeat center center/cover;
+            filter: blur(3px);
+            transform: scale(1.1);
+            z-index: -1;
+        }
+
+        /* Circle */
+        .circle {
+            width: 250px;
+            height: 250px;
+            background: #ffb3da;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        .circle:active {
+            transform: scale(0.92);
+        }
+
+        /* Floating Radha animation */
+        .float-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 26px;
+            font-weight: bold;
+            color: #d11e72;
+            opacity: 1;
+            animation: floatUp 0.9s ease-out forwards;
+            pointer-events: none;
+            z-index: 999;
+            /* Always above circle */
+        }
+
+        @keyframes floatUp {
+            0% {
+                top: 50%;
+                opacity: 1;
+            }
+
+            100% {
+                top: -40px;
+                /* Floating Above the circle */
+                opacity: 0;
+            }
+        }
+
+        /* Counter text */
+        #counter {
+            font-size: 50px;
+            margin-top: 25px;
+            color: #d11e72;
+        }
+
+        /* Reset button */
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #ff4ba8;
+            color: white;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff0f8e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+        <main class="card" role="main" aria-labelledby="title">
+            <h1 id="title"
+                style="font-size:24px; font-weight:700; padding: 10px; border-radius: 8px; background:#d11e72; color:#fff7fb">
+                Radha Counter
+            </h1>
+
+            <!-- Clickable Circle -->
+            <div class="circle" role="button" tabindex="0" aria-label="Increase counter" id="radhaCircle">
+                Radha
+            </div>
+
+            <!-- Counter -->
+            <div id="counter">0</div>
+
+            <!-- Reset Button -->
+            <button id="resetBtn">Reset</button>
+
+        </main>
+    </div>
+    <script>
+        let count = 0;
+
+        const circle = document.getElementById("radhaCircle");
+        const counter = document.getElementById("counter");
+        const resetBtn = document.getElementById("resetBtn");
+
+        function increaseCounter() {
+            count++;
+            counter.textContent = count;
+
+            // Create floating Radha animation
+            const float = document.createElement("div");
+            float.classList.add("float-text");
+            float.textContent = "Radha";
+
+            circle.appendChild(float);
+
+            // Remove after animation ends
+            setTimeout(() => float.remove(), 900);
+        }
+
+        // Click event
+        circle.addEventListener("click", increaseCounter);
+
+        // Keyboard accessibility (Enter / Space)
+        circle.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                increaseCounter();
+            }
+        });
+
+        // Reset button
+        resetBtn.addEventListener("click", () => {
+            count = 0;
+            counter.textContent = 0;
+        });
+    </script>
+
+</body>
+
+</html>
